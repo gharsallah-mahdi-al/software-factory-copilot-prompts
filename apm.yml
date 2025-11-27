@@ -1,6 +1,6 @@
 name: software-factory-prompts
-version: 1.1.0
-description: Comprehensive AI-powered prompts for Software Factory workflows including test generation, analysis, and reporting
+version: 1.2.0
+description: Comprehensive AI-powered prompts for Software Factory workflows including test generation, analysis, reporting, and code review
 author: Software Factory Team
 
 # Package metadata
@@ -50,6 +50,9 @@ scripts:
   # Automation Scripts
   playwright-framework: "copilot --full-auto -p .apm/prompts/playwright-framework.prompt.md"
   playwright-test: "copilot --full-auto -p .apm/prompts/playwright-test-template.prompt.md"
+  
+  # Code Quality Scripts
+  playwright-code-review: "copilot --full-auto -p .apm/prompts/playwright-code-review.prompt.md"
   
   # Reporting Scripts
   monthly-report: "copilot --full-auto -p .apm/prompts/monthly-report.prompt.md"

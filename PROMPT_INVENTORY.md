@@ -1,13 +1,14 @@
 # Software Factory Prompt Inventory
 
-> **Last Updated**: December 2024  
-> **Total Prompts**: 11
+> **Last Updated**: November 2024  
+> **Total Prompts**: 12
 
 ## 📚 Table of Contents
 
 - [Testing & Test Generation](#testing--test-generation)
 - [Integration & Release Management](#integration--release-management)
 - [Automation Frameworks](#automation-frameworks)
+- [Code Quality & Review](#code-quality--review)
 - [Analysis & Diagnostics](#analysis--diagnostics)
 - [Reporting](#reporting)
 - [Quick Reference Table](#quick-reference-table)
@@ -239,6 +240,45 @@
 
 ---
 
+## Code Quality & Review
+
+### 9. Playwright Code Review (TypeScript)
+
+**Location**: `Playwright/code-review/`  
+**Version**: 1.0
+
+**Description**: Advanced, adaptive code review agent for Playwright + TypeScript test automation projects. Provides structured, severity-prioritized reviews for Page Object Model classes, test specifications, service classes, and utility modules with automatic review artifact persistence.
+
+**Key Features**:
+
+- Intelligent file classification (Page Object, Spec, Service, Utility)
+- Severity-based prioritization (Critical/High/Medium/Low)
+- Comprehensive checklists for each artifact type
+- SQL injection detection in service classes
+- Automatic review artifact creation in `reviews/` folder
+- Actionable improvements with before/after examples
+- Zero MCP dependencies (works with file selections)
+
+| Property                      | Value                                                          |
+| ----------------------------- | -------------------------------------------------------------- |
+| **Tools Used**                | File analysis, code pattern detection                          |
+| **MCPs Required**             | ❌ None (pure code review)                                     |
+| **JSON Config Required**      | ❌ No                                                          |
+| **Placeholder Customization** | ❌ None (analyzes selected code)                               |
+| **Input Sources**             | Selected code or open files in VS Code                         |
+| **Output Location**           | Inline response + `reviews/<type>/` with markdown review files |
+
+**Review Dimensions**:
+
+- **Page Objects**: Locator strategy, method design, assertion placement, error handling, DRY
+- **Test Specs**: AAA pattern, test structure, data isolation, assertion best practices
+- **Services**: Query safety (SQL injection), API structure, error handling, type safety
+- **Utilities**: Pure functions, DRY, unit test coverage, documentation
+
+**Output Format**: Structured review with Review Summary, Actionable Improvements (enumerated with severity), Additional Improvements, and Optional Inline Comments
+
+---
+
 ## Analysis & Diagnostics
 
 ### 10. RCA (Root Cause Analysis) from Test Results
@@ -340,19 +380,20 @@
 
 ## Quick Reference Table
 
-| #   | Prompt Name                               | Category    | MCPs Required           | JSON Config | Placeholders | Version |
-| --- | ----------------------------------------- | ----------- | ----------------------- | ----------- | ------------ | ------- |
-| 1   | Generic Application Test Case Generation  | Testing     | Azure DevOps (optional) | ✅ Yes      | ✅ Yes       | 2.0     |
-| 2   | Generic Application User Story Generation | Testing     | ❌ None                 | ❌ No       | ✅ Yes       | 2.0     |
-| 3   | Jira User Story Test Case Generator       | Testing     | ✅ Jira                 | ✅ Yes      | ⚠️ Minimal   | 1.0     |
-| 4   | Azure DevOps Test Import                  | Testing     | ✅ Azure DevOps         | ✅ Yes      | ⚠️ Minimal   | 1.0     |
-| 5   | GitLab Merge Request Analysis             | Integration | ✅ GitLab               | ❌ No       | ⚠️ Runtime   | 1.0     |
-| 6   | Jira-GitLab Release Analysis              | Integration | ✅ Jira + GitLab        | ❌ No       | ⚠️ Runtime   | 1.0     |
-| 7   | Playwright Framework Generation           | Automation  | ✅ Playwright           | ❌ No       | ⚠️ Runtime   | 1.0     |
-| 8   | Playwright Test Generation                | Automation  | ❌ None                 | ❌ No       | ⚠️ Runtime   | 1.0     |
-| 9   | Monthly Activity Report                   | Reporting   | ⚠️ Optional             | ❌ No       | ✅ Yes       | 1.0     |
-| 10  | RCA from Test Results                     | Analysis    | ✅ GitLab               | ✅ Yes      | ⚠️ Minimal   | 1.0     |
-| 11  | Impact Analysis - Predictive Maintenance  | Analysis    | ✅ Jira + GitLab        | ✅ Yes      | ⚠️ Minimal   | 1.0     |
+| #   | Prompt Name                               | Category     | MCPs Required           | JSON Config | Placeholders | Version |
+| --- | ----------------------------------------- | ------------ | ----------------------- | ----------- | ------------ | ------- |
+| 1   | Generic Application Test Case Generation  | Testing      | Azure DevOps (optional) | ✅ Yes      | ✅ Yes       | 2.0     |
+| 2   | Generic Application User Story Generation | Testing      | ❌ None                 | ❌ No       | ✅ Yes       | 2.0     |
+| 3   | Jira User Story Test Case Generator       | Testing      | ✅ Jira                 | ✅ Yes      | ⚠️ Minimal   | 1.0     |
+| 4   | Azure DevOps Test Import                  | Testing      | ✅ Azure DevOps         | ✅ Yes      | ⚠️ Minimal   | 1.0     |
+| 5   | GitLab Merge Request Analysis             | Integration  | ✅ GitLab               | ❌ No       | ⚠️ Runtime   | 1.0     |
+| 6   | Jira-GitLab Release Analysis              | Integration  | ✅ Jira + GitLab        | ❌ No       | ⚠️ Runtime   | 1.0     |
+| 7   | Playwright Framework Generation           | Automation   | ✅ Playwright           | ❌ No       | ⚠️ Runtime   | 1.0     |
+| 8   | Playwright Test Generation                | Automation   | ❌ None                 | ❌ No       | ⚠️ Runtime   | 1.0     |
+| 9   | Playwright Code Review (TypeScript)       | Code Quality | ❌ None                 | ❌ No       | ❌ None      | 1.0     |
+| 10  | Monthly Activity Report                   | Reporting    | ⚠️ Optional             | ❌ No       | ✅ Yes       | 1.0     |
+| 11  | RCA from Test Results                     | Analysis     | ✅ GitLab               | ✅ Yes      | ⚠️ Minimal   | 1.0     |
+| 12  | Impact Analysis - Predictive Maintenance  | Analysis     | ✅ Jira + GitLab        | ✅ Yes      | ⚠️ Minimal   | 1.0     |
 
 ---
 

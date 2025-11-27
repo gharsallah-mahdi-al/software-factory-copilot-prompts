@@ -39,7 +39,8 @@ Software_Factory_Prompts/
 │   └── merge-request-analysis/
 ├── Playwright/                   # Playwright test automation prompts
 │   ├── framework-generation/
-│   └── test-generation-template/
+│   ├── test-generation-template/
+│   └── code-review/              # NEW: Code review for Playwright TypeScript
 ├── Azure_DevOps/                 # Azure DevOps integration prompts
 │   └── test-import/
 ├── Manuel_Tests_Generation/      # Generic application testing prompts
@@ -404,6 +405,7 @@ Team members copy and fill in their own values.
 
 - **Framework Generation**: Generate complete Playwright test automation framework
 - **Test Generation Template**: Template for generating Playwright tests from scenarios
+- **Code Review (TypeScript)**: Advanced code review for Page Objects, test specs, services, and utilities with severity-based prioritization
 
 ### 📊 Azure DevOps Templates
 

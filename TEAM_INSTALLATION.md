@@ -8,13 +8,62 @@ This repository has been packaged with APM (Agent Package Manager) for easy inst
 
 ## 📦 Quick Installation
 
-### Step 1: Install APM CLI
+### Step 1: Generate GitHub Personal Access Token
+
+**Required for APM runtime setup and prompt execution**
+
+1. Go to [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new)
+2. Create a **Fine-grained Personal Access Token** with:
+
+   - **Token name**: `APM Copilot CLI Access`
+   - **Expiration**: 90 days (or your preference)
+   - **Resource owner**: Your GitHub account
+   - **Repository access**: Public Repositories (read-only)
+   - **Permissions**:
+     - ✅ **GitHub Copilot**: Read-only access
+     - ✅ No other permissions needed for public packages
+
+3. Click **Generate token** and copy it immediately
+
+4. Set the environment variable:
+
+**PowerShell (Windows):**
+
+```powershell
+$env:GITHUB_COPILOT_PAT = "ghp_your_token_here"
+
+# Make it permanent (optional):
+[System.Environment]::SetEnvironmentVariable('GITHUB_COPILOT_PAT', 'ghp_your_token_here', 'User')
+```
+
+**Bash/Zsh (Mac/Linux):**
+
+```bash
+export GITHUB_COPILOT_PAT="ghp_your_token_here"
+
+# Make it permanent - add to ~/.bashrc or ~/.zshrc:
+echo 'export GITHUB_COPILOT_PAT="ghp_your_token_here"' >> ~/.bashrc
+```
+
+> **⚠️ Important**: Keep this token secure! Never commit it to repositories.
+
+> **📝 Note**: If installing private APM packages, also set `GITHUB_APM_PAT` with the same process.
+
+### Step 2: Install APM CLI
 
 ```bash
 pip install apm-cli
 ```
 
-### Step 2: Install Software Factory Prompts
+### Step 3: Set Up GitHub Copilot CLI Runtime
+
+```bash
+apm runtime setup copilot
+```
+
+This installs and configures GitHub Copilot CLI for executing prompts.
+
+### Step 4: Install Software Factory Prompts
 
 ```bash
 apm install gharsallah-mahdi-al/software-factory-copilot-prompts
@@ -213,6 +262,33 @@ pip show apm-cli
 python -m pip install apm-cli
 ```
 
+### "GitHub token not found" or "Authentication failed"
+
+```bash
+# Verify token is set
+echo $env:GITHUB_COPILOT_PAT  # PowerShell
+echo $GITHUB_COPILOT_PAT       # Bash/Zsh
+
+# If empty, set it again:
+$env:GITHUB_COPILOT_PAT = "ghp_your_token_here"
+
+# Then retry runtime setup:
+apm runtime setup copilot
+```
+
+### "Copilot CLI not found" when running prompts
+
+```bash
+# Verify GitHub Copilot CLI is installed
+gh copilot --version
+
+# If not found, run setup again:
+apm runtime setup copilot
+
+# Or install manually:
+gh extension install github/gh-copilot
+```
+
 ### "No such prompt"
 
 ```bash
@@ -227,6 +303,14 @@ apm install gharsallah-mahdi-al/software-factory-copilot-prompts
 ### "MCP server not found"
 
 Check that the required MCP server is configured in your workspace. See [MCP Configuration Guide](README.md#mcp-configuration-guide).
+
+### Token expired
+
+GitHub tokens expire based on your settings. If you get authentication errors:
+
+1. Generate a new token at [github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens)
+2. Update your environment variable
+3. Restart your terminal session
 
 ---
 
