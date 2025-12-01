@@ -1,12 +1,10 @@
 # Prompt Inventory# Prompt Inventory# Software Factory Prompt Inventory
 
-
-
 | Category | Prompt Name | Description | MCP | Config |
 
 |----------|-------------|-------------|-----|--------|
 
-| 1. Test Generation | Manual Test Cases | Generate test cases from FSD/specs | ❌ | ❌ |A complete inventory of all prompts available in this project.> **Last Updated**: November 2024  
+| 1. Test Generation | Manual Test Cases | Generate test cases from FSD/specs | ❌ | ❌ |A complete inventory of all prompts available in this project.> **Last Updated**: November 2024
 
 | 1. Test Generation | User Stories | Generate user stories with acceptance criteria | ❌ | ❌ |
 
@@ -32,18 +30,13 @@
 
 | 6. Reporting & Dashboards | Monthly Activity Report | Generate monthly activity reports | ❌ | ❌ || 1. Test Generation | From Jira Stories | Generate test cases directly from Jira stories and requirements | ✅ Yes (Jira) | ❌ No |- [Integration & Release Management](#integration--release-management)
 
-
-
 ## Summary| 1. Test Generation | Playwright Tests | Generate Playwright test templates from specifications | ❌ No | ❌ No |- [Automation Frameworks](#automation-frameworks)
-
-
 
 - **Total Prompts**: 13| 2. Test Automation | Playwright Framework | Generate complete Playwright test framework with scaffolding | ❌ No | ❌ No |- [Code Quality & Review](#code-quality--review)
 
 - **Require MCP**: 6
 
 - **Require Config**: 3| 2. Test Automation | Playwright Code Review | Review Playwright test code for quality and best practices | ❌ No | ❌ No |- [Analysis & Diagnostics](#analysis--diagnostics)
-
 
 | 3. Test Execution & Analysis | RCA Test Failures | Perform root cause analysis on test failures from logs | ❌ No | ❌ No |- [Reporting](#reporting)
 
@@ -63,7 +56,7 @@
 
 ## Summary
 
-**Location**: `Manuel_Tests_Generation/test-case-generation/`  
+**Location**: `Manuel_Tests_Generation/test-case-generation/`
 
 - **Total Prompts**: 12**Version**: 2.0 (Generic Template)
 
@@ -71,11 +64,7 @@
 
 - **Prompts Requiring Config Files**: 2**Description**: Generate comprehensive manual test cases from requirements documents (SFDs, User Stories, Azure DevOps work items). Supports multiple input sources and generates organized test suites with positive, negative, and edge cases.
 
-
-
 ### MCP Required By**Key Features**:
-
-
 
 - **Jira MCP**: 3 prompts (From Jira Stories, Impact Analysis, Jira-GitLab Release Analysis)- Multi-source input (SFD, User Stories, Azure DevOps)
 
@@ -87,23 +76,21 @@
 
 ### Configuration Files- Coverage analysis
 
-
-
-1. **Impact Analysis** - `jira-gitlab-analysis-params.example.json`| Property                      | Value                                                |
+1. **Impact Analysis** - `jira-gitlab-analysis-params.example.json`| Property | Value |
 
 2. **Azure DevOps Test Import** - Configuration example in folder| ----------------------------- | ---------------------------------------------------- |
 
-| **Tools Used**                | File system, grep search, semantic search            |
+| **Tools Used** | File system, grep search, semantic search |
 
-## Usage| **MCPs Required**             | Azure DevOps MCP (optional, for work item retrieval) |
+## Usage| **MCPs Required** | Azure DevOps MCP (optional, for work item retrieval) |
 
-| **JSON Config Required**      | ✅ Yes (`test-generation-config.json`)               |
+| **JSON Config Required** | ✅ Yes (`test-generation-config.json`) |
 
-1. Find your prompt in the table above| **Placeholder Customization** | ✅ Yes (Application name, modules, project code)     |
+1. Find your prompt in the table above| **Placeholder Customization** | ✅ Yes (Application name, modules, project code) |
 
-2. Navigate to the corresponding category folder (1-6)| **Input Sources**             | SFD documents, User Stories, Azure DevOps work items |
+2. Navigate to the corresponding category folder (1-6)| **Input Sources** | SFD documents, User Stories, Azure DevOps work items |
 
-3. Locate the prompt folder by name| **Output Location**           | `generated-tests/<PROJECT_CODE>/`                    |
+3. Locate the prompt folder by name| **Output Location** | `generated-tests/<PROJECT_CODE>/` |
 
 4. If MCP is required, configure access first (see README in prompt folder)
 
