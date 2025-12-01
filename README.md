@@ -1,18 +1,10 @@
 # Software Factory Copilot Prompts# Software Factory Prompt Templates
 
-
-
 A well-organized collection of AI-powered prompts for software testing, automation, and quality assurance workflows.This directory contains reusable, generalized prompt templates for common Software Factory workflows. These prompts have been extracted from project-specific implementations and converted into templates that any team can customize and use.
-
-
 
 ## 📁 Folder Structure## 📦 Quick Start with APM (Recommended)
 
-
-
 The prompts are organized by **workflow and user intent** into 6 main categories:Install all Software Factory prompts as a package using APM (Agent Package Manager):
-
-
 
 ### **1. Test Generation** ```bash
 
@@ -26,8 +18,6 @@ Generate test cases, user stories, and test templates from various sources.# Ins
 
 - `playwright-tests/` - Quick Playwright test templatesapm install your-org/software-factory-prompts
 
-
-
 ### **2. Test Automation**# Run prompts directly
 
 Build and review test automation frameworks.apm run impact-analysis --param jira_project="PROJ-123"
@@ -36,9 +26,7 @@ Build and review test automation frameworks.apm run impact-analysis --param jira
 
 - `playwright-code-review/` - Review test code quality```
 
-
-
-### **3. Test Execution & Analysis****Benefits of APM installation**:
+### **3. Test Execution & Analysis\*\***Benefits of APM installation\*\*:
 
 Analyze test failures and predict impact.
 
@@ -66,7 +54,7 @@ Coordinate with external tools and prepare for releases.## 📁 Directory Struct
 
 - `azure-devops-test-import/` - Import tests to Azure DevOps
 
-```
+````
 
 ### **6. Reporting & Dashboards**Software_Factory_Prompts/
 
@@ -130,11 +118,11 @@ Each prompt folder contains:│   └── playwright-tests/           # Quick 
 
 ```└── README.md                       # This file
 
-```
+````
 
 ### Preparing Release
 
-```### Workflow Map
+````### Workflow Map
 
 5-integration-release → 6-reporting-dashboards
 
@@ -201,7 +189,7 @@ apm install your-org/software-factory-prompts
 # Use prompts
 apm run impact-analysis --param jira_project_key="PROJ"
 apm list  # See all available prompts
-```
+````
 
 **Learn more**: [APM Setup Guide](APM_SETUP_GUIDE.md)
 
