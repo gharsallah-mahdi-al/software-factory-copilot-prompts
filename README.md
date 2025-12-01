@@ -1,72 +1,188 @@
-# Software Factory Prompt Templates
+# Software Factory Copilot Prompts# Software Factory Prompt Templates
 
-This directory contains reusable, generalized prompt templates for common Software Factory workflows. These prompts have been extracted from project-specific implementations and converted into templates that any team can customize and use.
 
-## 📦 Quick Start with APM (Recommended)
 
-Install all Software Factory prompts as a package using APM (Agent Package Manager):
+A well-organized collection of AI-powered prompts for software testing, automation, and quality assurance workflows.This directory contains reusable, generalized prompt templates for common Software Factory workflows. These prompts have been extracted from project-specific implementations and converted into templates that any team can customize and use.
 
-```bash
-# Install APM
-pip install apm-cli
 
-# Install Software Factory prompts
-apm install your-org/software-factory-prompts
 
-# Run prompts directly
-apm run impact-analysis --param jira_project="PROJ-123"
-apm run test-cases --param project_code="SFAC"
-```
+## 📁 Folder Structure## 📦 Quick Start with APM (Recommended)
 
-**Benefits of APM installation**:
 
-- ✅ One-command installation of all prompts
-- ✅ Automatic MCP dependency management
+
+The prompts are organized by **workflow and user intent** into 6 main categories:Install all Software Factory prompts as a package using APM (Agent Package Manager):
+
+
+
+### **1. Test Generation** ```bash
+
+Generate test cases, user stories, and test templates from various sources.# Install APM
+
+- `manual-test-cases/` - From specs/FSD documentspip install apm-cli
+
+- `user-stories/` - Create user stories with acceptance criteria
+
+- `from-jira-stories/` - Generate tests directly from Jira# Install Software Factory prompts
+
+- `playwright-tests/` - Quick Playwright test templatesapm install your-org/software-factory-prompts
+
+
+
+### **2. Test Automation**# Run prompts directly
+
+Build and review test automation frameworks.apm run impact-analysis --param jira_project="PROJ-123"
+
+- `playwright-framework/` - Generate complete framework structureapm run test-cases --param project_code="SFAC"
+
+- `playwright-code-review/` - Review test code quality```
+
+
+
+### **3. Test Execution & Analysis****Benefits of APM installation**:
+
+Analyze test failures and predict impact.
+
+- `rca-test-failures/` - Root cause analysis of test failures- ✅ One-command installation of all prompts
+
+- `impact-analysis/` - Predict which tests will be affected by changes- ✅ Automatic MCP dependency management
+
 - ✅ Version control and updates
-- ✅ Simplified execution with `apm run`
-- ✅ Team-wide consistency
+
+### **4. Code Quality**- ✅ Simplified execution with `apm run`
+
+Review code for quality and best practices.- ✅ Team-wide consistency
+
+- `code-review/` - Code review and quality analysis
 
 See [APM Setup Guide](APM_SETUP_GUIDE.md) for complete instructions.
 
-## 📁 Directory Structure
+### **5. Integration & Release**
+
+Coordinate with external tools and prepare for releases.## 📁 Directory Structure (Reorganized)
+
+- `gitlab-mr-analysis/` - Analyze GitLab merge requests
+
+- `jira-gitlab-release-analysis/` - Coordinate Jira-GitLab releasesThe prompts are now organized by **workflow and user intent** rather than by tool. This makes it easier to navigate and find exactly what you need for your testing workflow.
+
+- `azure-devops-test-import/` - Import tests to Azure DevOps
 
 ```
-Software_Factory_Prompts/
-├── Jira/                         # Jira-related prompts
-│   ├── test-generation-from-jira-stories/
-│   └── jira-gitlab-release-analysis/
-├── GitLab/                       # GitLab-related prompts
-│   └── merge-request-analysis/
-├── Playwright/                   # Playwright test automation prompts
-│   ├── framework-generation/
-│   ├── test-generation-template/
-│   └── code-review/              # NEW: Code review for Playwright TypeScript
-├── Azure_DevOps/                 # Azure DevOps integration prompts
-│   └── test-import/
-├── Manuel_Tests_Generation/      # Generic application testing prompts
-│   ├── user-story-generation/
-│   └── test-case-generation/
-├── Rca_Analysis/                 # Root Cause Analysis from test results
-├── Impact_Analysis/              # Predictive test maintenance analysis
-├── Reporting/                    # Reporting and analysis prompts
-│   └── monthly-activity-report/
-├── PROMPT_INVENTORY.md           # Complete prompt catalog with metadata
-└── README.md                     # This file
+
+### **6. Reporting & Dashboards**Software_Factory_Prompts/
+
+Generate reports and metrics.│
+
+- `monthly-activity-report/` - Team activity and test metrics├── 1-test-generation/              # Generate test cases, user stories, test templates
+
+│   ├── manual-test-cases/          # From specs/FSD documents
+
+## 🚀 Usage│   ├── user-stories/               # Create user stories with acceptance criteria
+
+│   ├── from-jira-stories/          # Generate tests directly from Jira
+
+Each prompt folder contains:│   └── playwright-tests/           # Quick Playwright test templates
+
+- **prompt.md** - The main prompt content│
+
+- **README.md** - Instructions for use and customization├── 2-test-automation/              # Build and review test frameworks
+
+- **examples/** - Sample outputs (if applicable)│   ├── playwright-framework/       # Generate complete framework structure
+
+- **config/** - Configuration examples (if applicable)│   └── playwright-code-review/     # Review test code quality
+
+│
+
+### Quick Start├── 3-test-execution-analysis/      # Analyze failures and predict impact
+
+│   ├── rca-test-failures/          # Root cause analysis of test failures
+
+1. Navigate to the category that matches your task│   └── impact-analysis/            # Predict which tests will be affected
+
+2. Read the folder's `README.md`│
+
+3. Copy the `prompt.md` content├── 4-code-quality/                 # Code review and quality assurance
+
+4. Paste into GitHub Copilot Chat or your preferred AI tool│   └── code-review/                # Review code for quality and best practices
+
+5. Follow the instructions in the prompt│
+
+├── 5-integration-release/          # External integrations and release coordination
+
+## 📚 Typical Workflows│   ├── gitlab-mr-analysis/         # Analyze GitLab merge requests
+
+│   ├── jira-gitlab-release-analysis/  # Coordinate Jira-GitLab releases
+
+### Creating Tests│   └── azure-devops-test-import/   # Import tests to Azure DevOps
+
+```│
+
+1-test-generation → 2-test-automation → 3-test-execution-analysis├── 6-reporting-dashboards/         # Reports and metrics
+
+```│   └── monthly-activity-report/    # Team activity and test metrics
+
+│
+
+### Analyzing Failures├── .apm/                           # APM package configuration
+
+```├── docs/                           # Documentation files
+
+3-test-execution-analysis → (Fix issues) → 1-test-generation├── PROMPT_INVENTORY.md             # Complete prompt catalog with metadata
+
+```└── README.md                       # This file
+
 ```
 
-## 🎯 Purpose
+### Preparing Release
 
-These templates are designed to:
+```### Workflow Map
 
-- **Standardize workflows** across Software Factory teams
-- **Accelerate onboarding** with ready-to-use prompts
-- **Enable customization** through clear configuration guides
-- **Support MCP integration** with example configurations
-- **Promote best practices** for AI-assisted development
+5-integration-release → 6-reporting-dashboards
 
-## 🚀 Quick Start
+```Choose your starting point based on your task:
 
-### Installation Methods
+
+
+## 🔗 Integration with External Tools- **🎫 Starting from scratch?** → Begin with [1-test-generation](./1-test-generation/)
+
+- **⚙️ Building test automation?** → Go to [2-test-automation](./2-test-automation/)
+
+Some prompts require access to external systems:- **🔍 Debug failing tests?** → Use [3-test-execution-analysis](./3-test-execution-analysis/)
+
+- **Jira** - For `from-jira-stories` and `jira-gitlab-release-analysis`- **🎯 Improve code?** → Visit [4-code-quality](./4-code-quality/)
+
+- **GitLab** - For `gitlab-mr-analysis` and `jira-gitlab-release-analysis`- **🔗 Coordinating teams?** → Head to [5-integration-release](./5-integration-release/)
+
+- **Azure DevOps** - For `azure-devops-test-import`- **📊 Reporting results?** → Check [6-reporting-dashboards](./6-reporting-dashboards/)
+
+
+
+Configure access tokens and API credentials as described in each prompt's README.## 🎯 Purpose
+
+
+
+## 📝 ContributingThese templates are designed to:
+
+
+
+To add or modify prompts:- **Standardize workflows** across Software Factory teams
+
+1. Follow the existing folder structure- **Accelerate onboarding** with ready-to-use prompts
+
+2. Include a `README.md` with instructions- **Enable customization** through clear configuration guides
+
+3. Keep prompts generic and customizable- **Support MCP integration** with example configurations
+
+4. Test prompts before committing- **Promote best practices** for AI-assisted development
+
+
+
+---## 🚀 Quick Start
+
+
+
+**Last Updated:** December 2024  ### Installation Methods
+
+**Structure Version:** 2.0 (Workflow-centric organization)
 
 #### Method 1: APM Package Installation (Recommended)
 
