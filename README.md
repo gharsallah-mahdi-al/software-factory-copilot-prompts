@@ -80,7 +80,6 @@ Software_Factory_Prompts/
 ├── 6-reporting-dashboards/         # Reports and metrics
 │   └── monthly-activity-report/
 │
-├── PROMPT_INVENTORY.md             # Complete prompt catalog with metadata
 └── README.md                       # This file
 ```
 
@@ -178,15 +177,15 @@ MCP servers are configured in your workspace's `mcp.json` file (or `.copilot/mcp
 ### Required MCP Servers by Template
 
 | Template                    | Required MCP Server(s) |
-| --- | --- |
-| **Jira Test Generation**    | Jira MCP |
-| **Jira-GitLab Analysis**    | Jira MCP, GitLab MCP |
-| **GitLab MR Analysis**      | GitLab MCP |
-| **Playwright Framework**    | Playwright MCP |
-| **Azure DevOps Import**     | Azure DevOps MCP |
-| **RCA Analysis**            | GitLab MCP |
-| **Impact Analysis**         | Jira MCP, GitLab MCP |
-| **Monthly Activity Report** | Jira MCP (optional) |
+| --------------------------- | ---------------------- |
+| **Jira Test Generation**    | Jira MCP               |
+| **Jira-GitLab Analysis**    | Jira MCP, GitLab MCP   |
+| **GitLab MR Analysis**      | GitLab MCP             |
+| **Playwright Framework**    | Playwright MCP         |
+| **Azure DevOps Import**     | Azure DevOps MCP       |
+| **RCA Analysis**            | GitLab MCP             |
+| **Impact Analysis**         | Jira MCP, GitLab MCP   |
+| **Monthly Activity Report** | Jira MCP (optional)    |
 
 ---
 
@@ -201,7 +200,19 @@ MCP servers are configured in your workspace's `mcp.json` file (or `.copilot/mcp
   "servers": {
     "Jira": {
       "command": "docker",
-      "args": ["run", "--rm", "-i", "-e", "JIRA_URL", "-e", "JIRA_USERNAME", "-e", "JIRA_SSL_VERIFY", "mcp-atlassian:latest", "--jira-personal-token=YOUR_JIRA_TOKEN_HERE"],
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-e",
+        "JIRA_URL",
+        "-e",
+        "JIRA_USERNAME",
+        "-e",
+        "JIRA_SSL_VERIFY",
+        "mcp-atlassian:latest",
+        "--jira-personal-token=YOUR_JIRA_TOKEN_HERE"
+      ],
       "env": {
         "JIRA_URL": "https://your-jira-instance.com",
         "JIRA_USERNAME": "your.email@company.com",
