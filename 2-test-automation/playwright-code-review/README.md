@@ -87,28 +87,18 @@ This prompt does NOT require MCP servers - it works with file selections in VS C
 
 ## 🚀 Usage
 
-### Method 1: Via APM (Recommended)
-
-```bash
-# Install Software Factory prompts package
-apm install gharsallah-mahdi-al/software-factory-copilot-prompts
-
-# Run code review on current file/selection
-apm run playwright-code-review
-```
-
-### Method 2: Via GitHub Copilot Chat
+### Method 1: Via GitHub Copilot Chat
 
 1. **Open file** you want to review (or select specific code)
 2. **Open Copilot Chat** (`Ctrl+Shift+I` or `Cmd+Shift+I`)
 3. **Reference the prompt**:
    ```
-   @workspace /file Playwright/code-review/prompt.md
+   @workspace /file 2-test-automation/playwright-code-review/prompt.md
    ```
 4. **Select code** to review (or entire file)
 5. Review appears inline + saves to `reviews/` folder
 
-### Method 3: Custom Prompt File
+### Method 2: Custom Prompt File
 
 Copy `prompt.md` to your project:
 
@@ -340,13 +330,13 @@ Run reviews during development, not just before merging:
 
 ```bash
 # After creating Page Object
-apm run playwright-code-review
+# Use Copilot Chat: Open file, then @workspace /file 2-test-automation/playwright-code-review/prompt.md
 
 # After writing tests
-apm run playwright-code-review
+# Use Copilot Chat: Open file, then @workspace /file 2-test-automation/playwright-code-review/prompt.md
 
 # Before committing
-apm run playwright-code-review
+# Use Copilot Chat: Open file, then @workspace /file 2-test-automation/playwright-code-review/prompt.md
 ```
 
 ### 2. Review Entire Files
@@ -377,10 +367,10 @@ Review artifacts in `reviews/` folder provide audit trail and learning resource.
 
 To incorporate your team's coding standards:
 
-1. **Add Context Files**: Place team standards in `.apm/context/`
+1. **Add Context Files**: Place team standards in `.copilot/context/`
 
    ```
-   .apm/context/
+   .copilot/context/
    ├── coding-standards.md
    ├── test-naming-conventions.md
    └── locator-strategy-guide.md
