@@ -1,90 +1,177 @@
-# Prompt Inventory# Software Factory Prompts Inventory# Prompt Inventory# Prompt Inventory# Software Factory Prompt Inventory
+# Prompt Inventory# Prompt Inventory# Software Factory Prompts Inventory# Prompt Inventory# Prompt Inventory# Software Factory Prompt Inventory
 
-Complete catalog of all 13 prompt templates organized by workflow category.Complete catalog of all available prompt templates organized by workflow category.| Category | Prompt Name | Description | MCP | Config |
 
-**Last Updated**: December 2024 ## 📊 Prompt Summary|----------|-------------|-------------|-----|--------|
 
-**Total Prompts**: 13
+Complete catalog of all 13 prompt templates organized by workflow category.Complete catalog of all 13 prompt templates organized by workflow category.Complete catalog of all available prompt templates organized by workflow category.| Category | Prompt Name | Description | MCP | Config |
 
-**Categories**: 6| # | Category | Prompt Name | Location | Purpose | MCP Required || 1. Test Generation | Manual Test Cases | Generate test cases from FSD/specs | ❌ | ❌ |A complete inventory of all prompts available in this project.> **Last Updated**: November 2024
 
----|---|----------|-------------|----------|---------|:------------:|
 
-## All Prompts Summary| 1 | Test Generation | Manual Test Cases | `1-test-generation/manual-test-cases/` | Generate comprehensive test cases from requirements specs and FSD documents | ❌ || 1. Test Generation | User Stories | Generate user stories with acceptance criteria | ❌ | ❌ |
+**Last Updated**: December 2024  **Last Updated**: December 2024 ## 📊 Prompt Summary|----------|-------------|-------------|-----|--------|
 
-| # | Category | Prompt Name | Location | MCP Required || 2 | Test Generation | User Stories | `1-test-generation/user-stories/` | Create detailed user stories with acceptance criteria and test scenarios | ❌ |
+**Total Prompts**: 13  
 
-|---|----------|-------------|----------|:------------:|
+**Categories**: 6**Total Prompts**: 13
 
-| 1 | Test Generation | Manual Test Cases | `1-test-generation/manual-test-cases/` | No || 3 | Test Generation | Jira Test Generation | `1-test-generation/from-jira-stories/` | Generate test cases directly from Jira user stories | ✅ Jira || 1. Test Generation | From Jira Stories | Generate tests from Jira stories | ✅ Jira | ❌ |> **Total Prompts**: 12
 
-| 2 | Test Generation | User Stories | `1-test-generation/user-stories/` | No |
+
+---**Categories**: 6| # | Category | Prompt Name | Location | Purpose | MCP Required || 1. Test Generation | Manual Test Cases | Generate test cases from FSD/specs | ❌ | ❌ |A complete inventory of all prompts available in this project.> **Last Updated**: November 2024
+
+
+
+## Required MCP Servers by Template---|---|----------|-------------|----------|---------|:------------:|
+
+
+
+| Template                    | Required MCP Server(s) |## All Prompts Summary| 1 | Test Generation | Manual Test Cases | `1-test-generation/manual-test-cases/` | Generate comprehensive test cases from requirements specs and FSD documents | ❌ || 1. Test Generation | User Stories | Generate user stories with acceptance criteria | ❌ | ❌ |
+
+| --------------------------- | ---------------------- |
+
+| Jira Test Generation        | Jira MCP               || # | Category | Prompt Name | Location | MCP Required || 2 | Test Generation | User Stories | `1-test-generation/user-stories/` | Create detailed user stories with acceptance criteria and test scenarios | ❌ |
+
+| Jira-GitLab Analysis        | Jira MCP, GitLab MCP   |
+
+| GitLab MR Analysis          | GitLab MCP             ||---|----------|-------------|----------|:------------:|
+
+| Playwright Framework        | Playwright MCP         |
+
+| Azure DevOps Import         | Azure DevOps MCP       || 1 | Test Generation | Manual Test Cases | `1-test-generation/manual-test-cases/` | No || 3 | Test Generation | Jira Test Generation | `1-test-generation/from-jira-stories/` | Generate test cases directly from Jira user stories | ✅ Jira || 1. Test Generation | From Jira Stories | Generate tests from Jira stories | ✅ Jira | ❌ |> **Total Prompts**: 12
+
+| RCA Analysis                | GitLab MCP             |
+
+| Impact Analysis             | Jira MCP, GitLab MCP   || 2 | Test Generation | User Stories | `1-test-generation/user-stories/` | No |
+
+| Monthly Activity Report     | Jira MCP (optional)    |
 
 | 3 | Test Generation | Jira Test Generation | `1-test-generation/from-jira-stories/` | Yes - Jira || 4 | Test Generation | Playwright Tests | `1-test-generation/playwright-tests/` | Quick Playwright test templates for common scenarios | ❌ |
 
+---
+
 | 4 | Test Generation | Playwright Tests | `1-test-generation/playwright-tests/` | No |
+
+## All Templates by Category
 
 | 5 | Test Automation | Playwright Framework | `2-test-automation/playwright-framework/` | No || 5 | Test Automation | Playwright Framework | `2-test-automation/playwright-framework/` | Generate complete Playwright test automation framework structure | ❌ || 1. Test Generation | Playwright Tests | Generate Playwright test templates | ❌ | ❌ |
 
+### 1. Test Generation
+
 | 6 | Test Automation | Code Review | `2-test-automation/playwright-code-review/` | No |
 
-| 7 | Execution & Analysis | RCA Test Failures | `3-test-execution-analysis/rca-test-failures/` | Yes - GitLab || 6 | Test Automation | Code Review | `2-test-automation/playwright-code-review/` | Review Playwright test code for quality, best practices, and optimization | ❌ |
+| Template                 | Location                                | MCP Required | Purpose                                      |
 
-| 8 | Execution & Analysis | Impact Analysis | `3-test-execution-analysis/impact-analysis/` | Yes - Jira, GitLab |
+| ------------------------ | --------------------------------------- | ------------ | -------------------------------------------- || 7 | Execution & Analysis | RCA Test Failures | `3-test-execution-analysis/rca-test-failures/` | Yes - GitLab || 6 | Test Automation | Code Review | `2-test-automation/playwright-code-review/` | Review Playwright test code for quality, best practices, and optimization | ❌ |
 
-| 9 | Code Quality | Code Review | `4-code-quality/code-review/` | No || 7 | Execution & Analysis | RCA Test Failures | `3-test-execution-analysis/rca-test-failures/` | Perform root cause analysis on test failures from HTML/XML test results | ✅ GitLab || 2. Test Automation | Playwright Framework | Generate complete Playwright framework | ❌ | ❌ || Category | Prompt Name | Short Description | MCP Required | Config File |
+| Manual Test Cases        | `1-test-generation/manual-test-cases/`  | No           | Generate test cases from requirements        |
 
-| 10 | Integration & Release | GitLab MR Analysis | `5-integration-release/gitlab-mr-analysis/` | Yes - GitLab |
+| User Stories             | `1-test-generation/user-stories/`       | No           | Create user stories with acceptance criteria || 8 | Execution & Analysis | Impact Analysis | `3-test-execution-analysis/impact-analysis/` | Yes - Jira, GitLab |
 
-| 11 | Integration & Release | Jira-GitLab Analysis | `5-integration-release/jira-gitlab-release-analysis/` | Yes - Jira, GitLab || 8 | Execution & Analysis | Impact Analysis | `3-test-execution-analysis/impact-analysis/` | Predict which tests will be affected by code changes and estimate maintenance effort | ✅ Jira, GitLab |
+| Jira Test Generation     | `1-test-generation/from-jira-stories/`  | Jira         | Generate tests from Jira user stories        |
 
-| 12 | Integration & Release | Azure DevOps Import | `5-integration-release/azure-devops-test-import/` | Yes - Azure DevOps |
+| Playwright Tests         | `1-test-generation/playwright-tests/`   | No           | Quick Playwright test templates              || 9 | Code Quality | Code Review | `4-code-quality/code-review/` | No || 7 | Execution & Analysis | RCA Test Failures | `3-test-execution-analysis/rca-test-failures/` | Perform root cause analysis on test failures from HTML/XML test results | ✅ GitLab || 2. Test Automation | Playwright Framework | Generate complete Playwright framework | ❌ | ❌ || Category | Prompt Name | Short Description | MCP Required | Config File |
+
+
+
+### 2. Test Automation| 10 | Integration & Release | GitLab MR Analysis | `5-integration-release/gitlab-mr-analysis/` | Yes - GitLab |
+
+
+
+| Template                 | Location                                    | MCP Required | Purpose                                 || 11 | Integration & Release | Jira-GitLab Analysis | `5-integration-release/jira-gitlab-release-analysis/` | Yes - Jira, GitLab || 8 | Execution & Analysis | Impact Analysis | `3-test-execution-analysis/impact-analysis/` | Predict which tests will be affected by code changes and estimate maintenance effort | ✅ Jira, GitLab |
+
+| ------------------------ | ------------------------------------------- | ------------ | --------------------------------------- |
+
+| Playwright Framework     | `2-test-automation/playwright-framework/`   | Playwright   | Generate complete Playwright framework  || 12 | Integration & Release | Azure DevOps Import | `5-integration-release/azure-devops-test-import/` | Yes - Azure DevOps |
+
+| Playwright Code Review   | `2-test-automation/playwright-code-review/` | No           | Review Playwright test code quality     |
 
 | 13 | Reporting | Monthly Report | `6-reporting-dashboards/monthly-activity-report/` | Optional - Jira || 9 | Code Quality | Code Review | `4-code-quality/code-review/` | Advanced code review for production code with severity-based prioritization | ❌ || 2. Test Automation | Playwright Code Review | Review Playwright test code | ❌ | ❌ |
 
+### 3. Test Execution & Analysis
+
 ---| 10 | Integration & Release | GitLab MR Analysis | `5-integration-release/gitlab-mr-analysis/` | Analyze GitLab merge requests, review changes, and provide recommendations | ✅ GitLab |
 
-## By Category| 11 | Integration & Release | Jira-GitLab Analysis | `5-integration-release/jira-gitlab-release-analysis/` | Coordinate Jira issues with GitLab merge requests for release planning | ✅ Jira, GitLab || 3. Test Execution & Analysis | RCA Test Failures | Root cause analysis of test failures | ❌ | ✅ ||----------|-------------|-------------------|--------------|-------------|## 📚 Table of Contents
+| Template             | Location                                       | MCP Required | Purpose                               |
 
-### 1. Test Generation (4 prompts)| 12 | Integration & Release | Azure DevOps Import | `5-integration-release/azure-devops-test-import/` | Import test cases from markdown to Azure DevOps Test Plans | ✅ Azure DevOps |
+| -------------------- | ---------------------------------------------- | ------------ | ------------------------------------- |## By Category| 11 | Integration & Release | Jira-GitLab Analysis | `5-integration-release/jira-gitlab-release-analysis/` | Coordinate Jira issues with GitLab merge requests for release planning | ✅ Jira, GitLab || 3. Test Execution & Analysis | RCA Test Failures | Root cause analysis of test failures | ❌ | ✅ ||----------|-------------|-------------------|--------------|-------------|## 📚 Table of Contents
 
-| Prompt | Path | MCP | Purpose || 13 | Reporting | Monthly Report | `6-reporting-dashboards/monthly-activity-report/` | Generate monthly activity reports with test metrics and team performance data | ✅ Jira (optional) || 3. Test Execution & Analysis | Impact Analysis | Predict test impact from code changes | ✅ Jira, GitLab | ✅ |
+| RCA Test Failures    | `3-test-execution-analysis/rca-test-failures/` | GitLab       | Root cause analysis of test failures  |
+
+| Impact Analysis      | `3-test-execution-analysis/impact-analysis/`   | Jira, GitLab | Predict test impact from code changes |### 1. Test Generation (4 prompts)| 12 | Integration & Release | Azure DevOps Import | `5-integration-release/azure-devops-test-import/` | Import test cases from markdown to Azure DevOps Test Plans | ✅ Azure DevOps |
+
+
+
+### 4. Code Quality| Prompt | Path | MCP | Purpose || 13 | Reporting | Monthly Report | `6-reporting-dashboards/monthly-activity-report/` | Generate monthly activity reports with test metrics and team performance data | ✅ Jira (optional) || 3. Test Execution & Analysis | Impact Analysis | Predict test impact from code changes | ✅ Jira, GitLab | ✅ |
+
+
+
+| Template     | Location                      | MCP Required | Purpose                        ||--------|------|:---:|---------|
+
+| ------------ | ----------------------------- | ------------ | ------------------------------ |
+
+| Code Review  | `4-code-quality/code-review/` | No           | Review production code quality || Manual Test Cases | `1-test-generation/manual-test-cases/` | No | Generate test cases from requirements and FSD docs |---| 4. Code Quality | Code Review | Review code for quality and best practices | ❌ | ❌ || 1. Test Generation | Manual Test Cases | Generate comprehensive test cases from FSD/specification documents | ❌ No | ❌ No |
+
+
+
+### 5. Integration & Release| User Stories | `1-test-generation/user-stories/` | No | Create user stories with acceptance criteria |
+
+
+
+| Template              | Location                                              | MCP Required | Purpose                         || Jira Test Generation | `1-test-generation/from-jira-stories/` | Jira | Generate tests from Jira user stories |## 📁 Category Details| 5. Integration & Release | GitLab MR Analysis | Analyze GitLab merge requests | ✅ GitLab | ❌ |
+
+| --------------------- | ----------------------------------------------------- | ------------ | ------------------------------- |
+
+| GitLab MR Analysis    | `5-integration-release/gitlab-mr-analysis/`           | GitLab       | Analyze GitLab merge requests   || Playwright Tests | `1-test-generation/playwright-tests/` | No | Quick Playwright test templates |
+
+| Jira-GitLab Analysis  | `5-integration-release/jira-gitlab-release-analysis/` | Jira, GitLab | Coordinate Jira-GitLab releases |
+
+| Azure DevOps Import   | `5-integration-release/azure-devops-test-import/`     | Azure DevOps | Import tests to Azure DevOps    |### 1️⃣ Test Generation (`1-test-generation/`)| 5. Integration & Release | Jira-GitLab Release Analysis | Coordinate Jira and GitLab releases | ✅ Jira, GitLab | ❌ || 1. Test Generation | User Stories | Generate formatted user stories with acceptance criteria from specifications | ❌ No | ❌ No |- [Testing & Test Generation](#testing--test-generation)
+
+
+
+### 6. Reporting & Dashboards### 2. Test Automation (2 prompts)
+
+
+
+| Template       | Location                                          | MCP Required    | Purpose                           |Prompts for creating and generating test cases, user stories, and test templates.| 5. Integration & Release | Azure DevOps Test Import | Import tests to Azure DevOps | ✅ Azure DevOps | ✅ |
+
+| -------------- | ------------------------------------------------- | --------------- | --------------------------------- |
+
+| Monthly Report | `6-reporting-dashboards/monthly-activity-report/` | Jira (optional) | Generate monthly activity reports || Prompt | Path | MCP | Purpose |
+
+
+
+---|--------|------|:---:|---------|| Prompt | Files | MCP | Skills Required || 6. Reporting & Dashboards | Monthly Activity Report | Generate monthly activity reports | ❌ | ❌ || 1. Test Generation | From Jira Stories | Generate test cases directly from Jira stories and requirements | ✅ Yes (Jira) | ❌ No |- [Integration & Release Management](#integration--release-management)
+
+
+
+## Getting Started| Playwright Framework | `2-test-automation/playwright-framework/` | No | Generate complete Playwright framework |
+
+
+
+1. Browse the tables above to find a template that matches your workflow| Code Review | `2-test-automation/playwright-code-review/` | No | Review Playwright test code quality ||--------|-------|-----|-----------------|
+
+2. Navigate to the template's folder using the location path
+
+3. Read the `README.md` for setup instructions and MCP configuration### 3. Test Execution & Analysis (2 prompts)| **Manual Test Cases** | `prompt.md`, `README.md` | ❌ | Requirements analysis, test design |## Summary| 1. Test Generation | Playwright Tests | Generate Playwright test templates from specifications | ❌ No | ❌ No |- [Automation Frameworks](#automation-frameworks)
+
+4. Copy `prompt.md` into Copilot Chat
+
+5. Customize placeholders for your project| Prompt | Path | MCP | Purpose || **User Stories** | `prompt.md`, `README.md` | ❌ | Product knowledge, BDD terminology |
+
+6. Execute and iterate
 
 |--------|------|:---:|---------|
 
-| Manual Test Cases | `1-test-generation/manual-test-cases/` | No | Generate test cases from requirements and FSD docs |---| 4. Code Quality | Code Review | Review code for quality and best practices | ❌ | ❌ || 1. Test Generation | Manual Test Cases | Generate comprehensive test cases from FSD/specification documents | ❌ No | ❌ No |
-
-| User Stories | `1-test-generation/user-stories/` | No | Create user stories with acceptance criteria |
-
-| Jira Test Generation | `1-test-generation/from-jira-stories/` | Jira | Generate tests from Jira user stories |## 📁 Category Details| 5. Integration & Release | GitLab MR Analysis | Analyze GitLab merge requests | ✅ GitLab | ❌ |
-
-| Playwright Tests | `1-test-generation/playwright-tests/` | No | Quick Playwright test templates |
-
-### 1️⃣ Test Generation (`1-test-generation/`)| 5. Integration & Release | Jira-GitLab Release Analysis | Coordinate Jira and GitLab releases | ✅ Jira, GitLab | ❌ || 1. Test Generation | User Stories | Generate formatted user stories with acceptance criteria from specifications | ❌ No | ❌ No |- [Testing & Test Generation](#testing--test-generation)
-
-### 2. Test Automation (2 prompts)
-
-Prompts for creating and generating test cases, user stories, and test templates.| 5. Integration & Release | Azure DevOps Test Import | Import tests to Azure DevOps | ✅ Azure DevOps | ✅ |
-
-| Prompt | Path | MCP | Purpose |
-
-|--------|------|:---:|---------|| Prompt | Files | MCP | Skills Required || 6. Reporting & Dashboards | Monthly Activity Report | Generate monthly activity reports | ❌ | ❌ || 1. Test Generation | From Jira Stories | Generate test cases directly from Jira stories and requirements | ✅ Yes (Jira) | ❌ No |- [Integration & Release Management](#integration--release-management)
-
-| Playwright Framework | `2-test-automation/playwright-framework/` | No | Generate complete Playwright framework |
-
-| Code Review | `2-test-automation/playwright-code-review/` | No | Review Playwright test code quality ||--------|-------|-----|-----------------|
-
-### 3. Test Execution & Analysis (2 prompts)| **Manual Test Cases** | `prompt.md`, `README.md` | ❌ | Requirements analysis, test design |## Summary| 1. Test Generation | Playwright Tests | Generate Playwright test templates from specifications | ❌ No | ❌ No |- [Automation Frameworks](#automation-frameworks)
-
-| Prompt | Path | MCP | Purpose || **User Stories** | `prompt.md`, `README.md` | ❌ | Product knowledge, BDD terminology |
-
-|--------|------|:---:|---------|
+For MCP configuration details, see the [main README](./README.md#mcp-configuration-guide).
 
 | RCA Test Failures | `3-test-execution-analysis/rca-test-failures/` | GitLab | Root cause analysis of test failures || **Jira Test Generation** | `prompt.md`, `README.md` | Jira | Jira API, test case design |- **Total Prompts**: 13| 2. Test Automation | Playwright Framework | Generate complete Playwright test framework with scaffolding | ❌ No | ❌ No |- [Code Quality & Review](#code-quality--review)
 
+---
+
 | Impact Analysis | `3-test-execution-analysis/impact-analysis/` | Jira, GitLab | Predict test impact from code changes |
 
-| **Playwright Tests** | `prompt.md`, `README.md` | ❌ | Playwright basics, Selectors |
+**Version**: 1.0  
+
+**Maintainer**: Software Factory Team| **Playwright Tests** | `prompt.md`, `README.md` | ❌ | Playwright basics, Selectors |
+
 
 ### 4. Code Quality (1 prompt)
 
